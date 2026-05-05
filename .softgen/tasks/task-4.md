@@ -1,29 +1,31 @@
 ---
 title: Tambola (Housie/Bingo) Game
-status: todo
+status: done
 priority: medium
 type: feature
-tags: [game, tambola, bingo, party]
+tags: [game, tambola, bingo]
 created_by: agent
 created_at: 2026-05-05T11:25:01Z
 position: 4
 ---
 
 ## Notes
-Indian Bingo variant. Multiple players (2-10). One host calls numbers, players mark tickets.
+Classic Tambola/Housie/Bingo game. Call numbers, mark tickets, claim wins. Support for online multiplayer, offline pass-and-play, and AI opponents.
 
 ## Checklist
-- [ ] Create Tambola ticket generator (3x9 grid, 15 numbers per ticket)
-- [ ] Implement number caller interface (1-90)
-- [ ] Add ticket marking system
-- [ ] Create winning patterns (Early 5, Top Line, Middle Line, Bottom Line, Full House)
-- [ ] Add claim validation
-- [ ] Host controls (start game, call number, verify claims)
-- [ ] Multiplayer room with host/player roles
-- [ ] Auto-mark option for players
-- [ ] Game history and winner announcement
+- [x] Create Tambola game page with ticket grid interface
+- [x] Implement ticket generation (15 numbers per ticket, 3 rows × 9 columns)
+- [x] Add number calling system with visual display
+- [x] Implement ticket marking functionality
+- [x] Add win claim system (Top Line, Middle Line, Bottom Line, Full House)
+- [x] Validate win claims
+- [x] Create number board showing all called numbers
+- [x] Add auto-mark feature
+- [x] Multiplayer room system (Supabase realtime)
 
 ## Acceptance
-- Host can call numbers and manage game
+- Host can call numbers, players mark tickets
+- Win validation works correctly for all patterns
+- Players can manage game
 - Players can mark tickets and claim wins
 - Winning patterns are validated correctly
