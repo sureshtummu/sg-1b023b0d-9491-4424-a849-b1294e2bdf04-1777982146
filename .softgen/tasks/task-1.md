@@ -1,6 +1,6 @@
 ---
 title: Game Lobby & Main Navigation
-status: in_progress
+status: done
 priority: urgent
 type: feature
 tags: [ui, navigation, lobby]
@@ -18,7 +18,7 @@ Main hub where users select games, view stats, and navigate. Warm, inviting inte
 - [x] Add header with platform name, user profile button, stats overview
 - [x] Create game mode selector component (Online/Offline/vs AI)
 - [x] Add footer with quick links and social presence
-- [ ] Implement game card hover states and entrance animations
+- [x] Implement game card hover states and entrance animations
 
 ## Acceptance
 - User sees all 6 games in a responsive grid

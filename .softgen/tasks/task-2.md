@@ -1,6 +1,6 @@
 ---
 title: Uno Card Game
-status: todo
+status: in_progress
 priority: high
 type: feature
 tags: [game, uno, multiplayer]
