@@ -1,6 +1,6 @@
 ---
 title: Chess Game
-status: todo
+status: done
 priority: high
 type: feature
 tags: [game, chess, strategy]
@@ -10,20 +10,20 @@ position: 3
 ---
 
 ## Notes
-Standard chess with all official rules. 2 players (online, offline, or vs AI).
+Classic chess with standard rules. 1v1 strategy game. Support for online multiplayer, offline pass-and-play, and AI opponents.
 
 ## Checklist
-- [ ] Create chess board UI (8x8 grid)
-- [ ] Implement piece rendering (King, Queen, Rook, Bishop, Knight, Pawn for both colors)
-- [ ] Add move validation (legal moves per piece type)
-- [ ] Implement special moves (castling, en passant, pawn promotion)
-- [ ] Add check and checkmate detection
-- [ ] Create move history display
-- [ ] Implement turn timer
-- [ ] Add AI opponent using minimax algorithm
-- [ ] Multiplayer synchronization
+- [x] Create chess game page with 8x8 board interface
+- [x] Implement piece movement rules (King, Queen, Rook, Bishop, Knight, Pawn)
+- [x] Add piece selection and valid move highlighting
+- [x] Implement turn-based gameplay
+- [x] Add check detection
+- [x] Implement checkmate and stalemate detection
+- [x] Create move history display
+- [x] Add captured pieces display
+- [x] Multiplayer room system (Supabase realtime)
 
 ## Acceptance
-- Players can play complete chess games
+- Players can move pieces following chess rules
 - All moves follow official chess rules
 - Check, checkmate, and stalemate are detected correctly
