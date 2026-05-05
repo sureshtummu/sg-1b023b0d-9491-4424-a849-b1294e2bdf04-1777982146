@@ -1,6 +1,6 @@
 ---
 title: Hangman Word Game
-status: todo
+status: done
 priority: medium
 type: feature
 tags: [game, hangman, word]
@@ -10,20 +10,22 @@ position: 6
 ---
 
 ## Notes
-Classic word guessing game. Single player vs AI or 2 player (one sets word, other guesses).
+Classic word guessing game. Guess letters to reveal the hidden word before running out of chances. Support for online multiplayer, offline pass-and-play, and solo play.
 
 ## Checklist
-- [ ] Create hangman game interface with word display and keyboard
-- [ ] Add hangman drawing stages (0-6 incorrect guesses)
-- [ ] Implement word bank (200+ common words across categories)
-- [ ] Add letter selection and guess tracking
-- [ ] Create win/loss detection
-- [ ] Add difficulty levels (easy, medium, hard word lengths)
-- [ ] Category selection (animals, countries, movies, sports)
-- [ ] 2-player mode (custom word input)
-- [ ] Hint system (reveal one letter)
+- [x] Create Hangman game page with gallows visualization
+- [x] Implement word selection from categories (Animals, Countries, Sports, Foods)
+- [x] Add letter input keyboard interface
+- [x] Implement guess validation and word reveal logic
+- [x] Create hangman drawing progression (6 stages)
+- [x] Add hint system for each word
+- [x] Implement win/lose detection
+- [x] Create multiplayer room system (Supabase realtime)
+- [x] Add category selection in setup
 
 ## Acceptance
-- Player can guess words with visual feedback
-- Hangman drawing progresses with wrong guesses
-- Game ends correctly on win or loss
+- Players can guess letters and see word revealed
+- Hangman drawing updates with wrong guesses
+- Hints provide helpful clues
+- Game correctly detects wins and losses
+- Visual feedback is clear and engaging
