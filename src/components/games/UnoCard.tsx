@@ -64,13 +64,15 @@ export function UnoCard({ card, onClick, className, isPlayable = false, size = "
   );
 }
 
-export function CardBack({ size = "md", className }: { size?: "sm" | "md" | "lg"; className?: string }) {
+export function CardBack({ size = "md", className, onClick }: { size?: "sm" | "md" | "lg"; className?: string; onClick?: () => void }) {
   return (
     <div
+      onClick={onClick}
       className={cn(
         sizeMap[size],
         "rounded-2xl border-4 border-white shadow-xl bg-gradient-to-br from-gray-800 to-gray-900",
-        className
+        className,
+        onClick && "cursor-pointer"
       )}
     >
       <div className="absolute inset-0 flex items-center justify-center m-2 bg-primary/20 rounded-xl">
