@@ -6,11 +6,34 @@ import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Users, Bot, Monitor, ArrowLeft } from "lucide-react";
 import Link from "next/link";
+import { UnoGame } from "@/components/games/UnoGame";
 
 type GameMode = "online" | "offline" | "ai" | null;
+type GameStage = "mode-selection" | "setup" | "playing";
 
 export default function UnoPage() {
+  const [gameStage, setGameStage] = useState<GameStage>("mode-selection");
   const [selectedMode, setSelectedMode] = useState<GameMode>(null);
+  const [playerNames, setPlayerNames] = useState<string[]>([]);
+  const [aiCount, setAiCount] = useState(0);
+
+  const handleModeSelect = (mode: GameMode) => {
+    setSelectedMode(mode);
+    setGameStage("setup");
+  };
+
+  const handleStartGame = (names: string[], ai: number) => {
+    setPlayerNames(names);
+    setAiCount(ai);
+    setGameStage("playing");
+  };
+
+  const handleExit = () => {
+    setGameStage("mode-selection");
+    setSelectedMode(null);
+    setPlayerNames([]);
+    setAiCount(0);
+  };
 
   return (
     <>
@@ -28,7 +51,7 @@ export default function UnoPage() {
             Back to Games
           </Link>
 
-          <div className="max-w-4xl mx-auto">
+          <div className="max-w-6xl mx-auto">
             <div className="text-center mb-12 space-y-4 animate-fade-in">
               <div className="w-20 h-20 rounded-3xl bg-primary/20 flex items-center justify-center mx-auto mb-4">
                 <span className="text-5xl">🃏</span>
@@ -55,7 +78,7 @@ export default function UnoPage() {
               </div>
             </div>
 
-            {!selectedMode ? (
+            {gameStage === "mode-selection" && (
               <div className="space-y-6 animate-fade-in" style={{ animationDelay: "100ms" }}>
                 <h2 className="text-2xl font-display font-bold text-center text-foreground mb-8">
                   Choose Your Game Mode
@@ -64,7 +87,7 @@ export default function UnoPage() {
                 <div className="grid md:grid-cols-3 gap-6">
                   <Card 
                     className="p-8 border-2 border-border hover:border-primary transition-all cursor-pointer group game-card-hover"
-                    onClick={() => setSelectedMode("online")}
+                    onClick={() => handleModeSelect("online")}
                   >
                     <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center mx-auto mb-4 group-hover:bg-primary/20 transition-colors">
                       <Users className="w-8 h-8 text-primary" />
@@ -79,7 +102,7 @@ export default function UnoPage() {
 
                   <Card 
                     className="p-8 border-2 border-border hover:border-primary transition-all cursor-pointer group game-card-hover"
-                    onClick={() => setSelectedMode("offline")}
+                    onClick={() => handleModeSelect("offline")}
                   >
                     <div className="w-16 h-16 rounded-2xl bg-accent/10 flex items-center justify-center mx-auto mb-4 group-hover:bg-accent/20 transition-colors">
                       <Monitor className="w-8 h-8 text-accent" />
@@ -94,7 +117,7 @@ export default function UnoPage() {
 
                   <Card 
                     className="p-8 border-2 border-border hover:border-primary transition-all cursor-pointer group game-card-hover"
-                    onClick={() => setSelectedMode("ai")}
+                    onClick={() => handleModeSelect("ai")}
                   >
                     <div className="w-16 h-16 rounded-2xl bg-secondary/10 flex items-center justify-center mx-auto mb-4 group-hover:bg-secondary/20 transition-colors">
                       <Bot className="w-8 h-8 text-secondary" />
@@ -108,12 +131,14 @@ export default function UnoPage() {
                   </Card>
                 </div>
               </div>
-            ) : (
+            )}
+
+            {gameStage === "setup" && (
               <div className="animate-fade-in">
                 <div className="text-center mb-8">
                   <Button 
                     variant="outline" 
-                    onClick={() => setSelectedMode(null)}
+                    onClick={handleExit}
                     className="rounded-xl"
                   >
                     <ArrowLeft className="w-4 h-4 mr-2" />
@@ -122,38 +147,44 @@ export default function UnoPage() {
                 </div>
 
                 {selectedMode === "online" && <OnlineSetup />}
-                {selectedMode === "offline" && <OfflineSetup />}
-                {selectedMode === "ai" && <AISetup />}
+                {selectedMode === "offline" && <OfflineSetup onStart={handleStartGame} />}
+                {selectedMode === "ai" && <AISetup onStart={handleStartGame} />}
               </div>
             )}
 
-            <Card className="mt-12 p-6 border-2 border-border bg-muted/30">
-              <h3 className="text-xl font-display font-bold text-foreground mb-4">
-                How to Play Uno
-              </h3>
-              <ul className="space-y-2 text-sm text-muted-foreground">
-                <li className="flex items-start gap-2">
-                  <span className="text-primary mt-1">•</span>
-                  <span>Match the card in the discard pile by color or number</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-primary mt-1">•</span>
-                  <span>Use action cards: Skip (next player loses turn), Reverse (change direction), Draw Two (+2 cards)</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-primary mt-1">•</span>
-                  <span>Wild cards can be played anytime and you choose the color</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-primary mt-1">•</span>
-                  <span>Call "UNO!" when you have one card left or draw 2 penalty cards</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-primary mt-1">•</span>
-                  <span>First player to empty their hand wins the round</span>
-                </li>
-              </ul>
-            </Card>
+            {gameStage === "playing" && (
+              <UnoGame playerNames={playerNames} aiCount={aiCount} onExit={handleExit} />
+            )}
+
+            {gameStage === "mode-selection" && (
+              <Card className="mt-12 p-6 border-2 border-border bg-muted/30">
+                <h3 className="text-xl font-display font-bold text-foreground mb-4">
+                  How to Play Uno
+                </h3>
+                <ul className="space-y-2 text-sm text-muted-foreground">
+                  <li className="flex items-start gap-2">
+                    <span className="text-primary mt-1">•</span>
+                    <span>Match the card in the discard pile by color or number</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="text-primary mt-1">•</span>
+                    <span>Use action cards: Skip (next player loses turn), Reverse (change direction), Draw Two (+2 cards)</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="text-primary mt-1">•</span>
+                    <span>Wild cards can be played anytime and you choose the color</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="text-primary mt-1">•</span>
+                    <span>Call "UNO!" when you have one card left or draw 2 penalty cards</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="text-primary mt-1">•</span>
+                    <span>First player to empty their hand wins the round</span>
+                  </li>
+                </ul>
+              </Card>
+            )}
           </div>
         </main>
       </div>
@@ -198,8 +229,21 @@ function OnlineSetup() {
   );
 }
 
-function OfflineSetup() {
+function OfflineSetup({ onStart }: { onStart: (names: string[], ai: number) => void }) {
   const [playerCount, setPlayerCount] = useState(2);
+  const [names, setNames] = useState<string[]>(["Player 1", "Player 2"]);
+
+  const handlePlayerCountChange = (count: number) => {
+    setPlayerCount(count);
+    const newNames = Array.from({ length: count }, (_, i) => names[i] || `Player ${i + 1}`);
+    setNames(newNames);
+  };
+
+  const handleNameChange = (index: number, name: string) => {
+    const newNames = [...names];
+    newNames[index] = name;
+    setNames(newNames);
+  };
 
   return (
     <Card className="p-8 border-2 border-border">
@@ -217,7 +261,7 @@ function OfflineSetup() {
               <Button
                 key={count}
                 variant={playerCount === count ? "default" : "outline"}
-                onClick={() => setPlayerCount(count)}
+                onClick={() => handlePlayerCountChange(count)}
                 className="rounded-xl font-display"
               >
                 {count} Players
@@ -227,13 +271,15 @@ function OfflineSetup() {
         </div>
 
         <div className="space-y-3">
-          {Array.from({ length: playerCount }).map((_, i) => (
+          {names.map((name, i) => (
             <div key={i} className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-xl bg-primary/20 flex items-center justify-center font-display font-bold text-primary">
                 P{i + 1}
               </div>
               <input
                 type="text"
+                value={name}
+                onChange={(e) => handleNameChange(i, e.target.value)}
                 placeholder={`Player ${i + 1} name`}
                 className="flex-1 px-4 py-2 rounded-xl border-2 border-border bg-background focus:border-primary outline-none transition-colors"
               />
@@ -241,7 +287,7 @@ function OfflineSetup() {
           ))}
         </div>
 
-        <Button size="lg" className="btn-game w-full">
+        <Button size="lg" className="btn-game w-full" onClick={() => onStart(names, 0)}>
           Start Game
         </Button>
       </div>
@@ -249,7 +295,8 @@ function OfflineSetup() {
   );
 }
 
-function AISetup() {
+function AISetup({ onStart }: { onStart: (names: string[], ai: number) => void }) {
+  const [playerName, setPlayerName] = useState("Player 1");
   const [aiCount, setAiCount] = useState(1);
   const [difficulty, setDifficulty] = useState<"easy" | "medium" | "hard">("medium");
 
@@ -266,6 +313,8 @@ function AISetup() {
           </label>
           <input
             type="text"
+            value={playerName}
+            onChange={(e) => setPlayerName(e.target.value)}
             placeholder="Enter your name"
             className="w-full px-4 py-2 rounded-xl border-2 border-border bg-background focus:border-primary outline-none transition-colors"
           />
@@ -307,7 +356,7 @@ function AISetup() {
           </div>
         </div>
 
-        <Button size="lg" className="btn-game w-full">
+        <Button size="lg" className="btn-game w-full" onClick={() => onStart([playerName], aiCount)}>
           Start Game
         </Button>
       </div>
